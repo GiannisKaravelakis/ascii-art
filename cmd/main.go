@@ -21,7 +21,6 @@ func main() {
 		flagType = "thinkertoy"
 	}
 	argument := flag.Args()[0]
-
 	asciiMap, err := internal.FileRead(flagType)
 	if err != nil {
 		fmt.Printf("Error during dictionary creation: %v\n", err)
