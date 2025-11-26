@@ -4,6 +4,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"strings"
 
 	"ascii-art/internal"
 )
@@ -28,7 +29,16 @@ func main() {
 		fmt.Println("Invalid number of arguments. The program is made to run with exactly one argument. If you want the result to be represented by a different ascii style, you can run the program either using the flag -shadow or -thinkertoy followed by your argument!")
 		os.Exit(1)
 	}
+
 	argument := flag.Args()[0]
+	characters := " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+	for _, ch := range argument {
+		if !strings.Contains(characters, string(ch)) {
+			fmt.Println("The argument contained a character that cannot be represented! Valid characters are: ' !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~'.")
+			os.Exit(2)
+		}
+	}
+
 	asciiMap, err := internal.FileRead(flagType)
 	if err != nil {
 		fmt.Printf("Error during dictionary creation: %v\n", err)
