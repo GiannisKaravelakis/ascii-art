@@ -56,6 +56,7 @@ func Dictionary(file *http.Response) (map[string]string, error) {
 			current++
 		}
 	}
+	asciiMap[string(characters[possition])] = output
 	if err := scanner.Err(); err != nil {
 		return nil, err
 	}
