@@ -2,6 +2,8 @@ package main
 
 import (
 	"flag"
+	"fmt"
+	"os"
 
 	"ascii-art/internal"
 )
@@ -21,6 +23,14 @@ func main() {
 	argument := flag.Args()[0]
 
 	asciiMap, err := internal.FileRead(flagType)
+	if err != nil {
+		fmt.Printf("Error during dictionary creation: %v\n", err)
+		os.Exit(1)
+	}
+
+	output := internal.TransformChar(argument, asciiMap)
+
+	fmt.Print(output)
 }
 
 // text := " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
