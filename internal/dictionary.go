@@ -28,7 +28,7 @@ func FileRead(flagType string) (map[string]string, error) {
 		return nil, err
 	}
 
-	return asciiMap, err
+	return asciiMap, nil
 }
 
 func Dictionary(file *os.File) (map[string]string, error) {
