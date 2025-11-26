@@ -1,56 +1,24 @@
 package internal
 
-import "fmt"
-
-func TransformChar(text string) {
-	A := `           
-    /\     
-   /  \    
-  / /\ \   
- / ____ \  
-/_/    \_\ 
-           
-           `
-
-	B := ` ____
-|  _ \
-| |_) |
-|  _ <
-| |_) |
-|____/
-
-        `
-
+func TransformChar(argument string, asciiMap map[string]string) string {
 	var outputText string
-	for i := 1; i <= 8; i++ {
-		n := 1
-		for _, char := range A {
-			if char == '\n' {
-				n++
-			}
-			if n > i {
-				break
-			}
-			if n == i && char != '\n' {
-				outputText += string(char)
-			}
-
-		}
-		n = 1
-		for _, char := range B {
-			if char == '\n' {
-				n++
-			}
-			if n > i {
-				break
-			}
-			if n == i && char != '\n' {
-				outputText += string(char)
+	for i := range 8 {
+		for _, ch := range argument {
+			n := 0
+			for _, char := range asciiMap[string(ch)] {
+				if char == '\n' {
+					n++
+				}
+				if n > i {
+					break
+				}
+				if n == i && char != '\n' {
+					outputText += string(char)
+				}
 			}
 		}
-		if i != 8 {
-			outputText += "\n"
-		}
+		outputText += string('\n')
 	}
-	fmt.Print(outputText)
+
+	return outputText
 }
