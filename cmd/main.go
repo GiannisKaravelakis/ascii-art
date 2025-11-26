@@ -14,8 +14,10 @@ func main() {
 		fmt.Println("Invalid number of arguments. The program is made to run with exactly one argument. If you want the result to be represented by a different ascii style, you can run the program either using the flag -shadow or -thinkertoy followed by your argument!")
 		os.Exit(1)
 	}
-	shadow := flag.Bool("shadow", false, "enable shadow")
-	thinkertoy := flag.Bool("thinkertoy", false, "enable thinkertoy")
+	shadow := flag.Bool("shadow", false, "enable shadow ascii art")
+	thinkertoy := flag.Bool("thinkertoy", false, "enable thinkertoy ascii art")
+	standard := flag.Bool("standard", false, "enable standard ascii art")
+
 	flagType := ""
 
 	flag.Parse()
@@ -24,7 +26,10 @@ func main() {
 		flagType = "shadow"
 	} else if *thinkertoy {
 		flagType = "thinkertoy"
+	} else if *standard {
+		flagType = "standard"
 	}
+
 	if len(flag.Args()) != 1 {
 		fmt.Println("Invalid number of arguments. The program is made to run with exactly one argument. If you want the result to be represented by a different ascii style, you can run the program either using the flag -shadow or -thinkertoy followed by your argument!")
 		os.Exit(1)
