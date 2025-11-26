@@ -17,7 +17,9 @@ func TransformChar(argument string, asciiMap map[string]string) string {
 				}
 			}
 		}
-		outputText += string('\n')
+		if i != 7 {
+			outputText += string('\n')
+		}
 	}
 
 	return outputText
