@@ -9,6 +9,10 @@ import (
 )
 
 func main() {
+	if len(os.Args) >= 4 {
+		fmt.Println("Invalid number of arguments. The program is made to run with exactly one argument. If you want the result to be represented by a different ascii style, you can run the program either using the flag -shadow or -thinkertoy followed by your argument!")
+		os.Exit(1)
+	}
 	shadow := flag.Bool("shadow", false, "enable shadow")
 	thinkertoy := flag.Bool("thinkertoy", false, "enable thinkertoy")
 	flagType := ""
@@ -19,6 +23,10 @@ func main() {
 		flagType = "shadow"
 	} else if *thinkertoy {
 		flagType = "thinkertoy"
+	}
+	if len(flag.Args()) != 1 {
+		fmt.Println("Invalid number of arguments. The program is made to run with exactly one argument. If you want the result to be represented by a different ascii style, you can run the program either using the flag -shadow or -thinkertoy followed by your argument!")
+		os.Exit(1)
 	}
 	argument := flag.Args()[0]
 	asciiMap, err := internal.FileRead(flagType)
@@ -31,10 +39,3 @@ func main() {
 
 	fmt.Print(output)
 }
-
-// text := " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
-//text2 := "1234" + string('\n') + "5678"
-/*for _, ch := range text {
-	fmt.Println(string(ch))
-}*/
-//fmt.Println(text2)
