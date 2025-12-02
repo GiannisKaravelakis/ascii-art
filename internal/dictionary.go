@@ -2,26 +2,26 @@ package internal
 
 import (
 	"bufio"
-	"net/http"
+	"os"
 )
 
-func FileRead(flagType string) (map[string]string, error) {
-	var file *http.Response
+func FileRead(flagType string) (map[rune][]string, error) {
+	var file *os.File
 	var err error
 
 	switch flagType {
 	case "shadow":
-		file, err = http.Get("https://platform.zone01.gr/api/content/root/public/subjects/ascii-art/shadow.txt")
+		file, err = os.Open("data/shadow.txt")
 	case "thinkertoy":
-		file, err = http.Get("https://platform.zone01.gr/api/content/root/public/subjects/ascii-art/thinkertoy.txt")
+		file, err = os.Open("data/thinkertoy.txt")
 	default:
-		file, err = http.Get("https://platform.zone01.gr/api/content/root/public/subjects/ascii-art/standard.txt")
+		file, err = os.Open("data/standard.txt")
 	}
 
 	if err != nil {
 		return nil, err
 	}
-	defer file.Body.Close()
+	defer file.Close()
 	asciiMap, err := Dictionary(file)
 	if err != nil {
 		return nil, err
@@ -30,29 +30,23 @@ func FileRead(flagType string) (map[string]string, error) {
 	return asciiMap, nil
 }
 
-func Dictionary(file *http.Response) (map[string]string, error) {
+func Dictionary(file *os.File) (map[rune][]string, error) {
 	characters := " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
 
-	scanner := bufio.NewScanner(file.Body)
-	current := 0
+	scanner := bufio.NewScanner(file)
+	current := 1
 	possition := 0
-	output := ""
-	asciiMap := map[string]string{}
+	asciiMap := map[rune][]string{}
 
 	for scanner.Scan() {
 		if current%9 != 0 {
-			output += scanner.Text() + string('\n')
+			asciiMap[rune(characters[possition])] = append(asciiMap[rune(characters[possition])], scanner.Text())
 			current++
-		} else if current != 0 {
-			asciiMap[string(characters[possition])] = output
-			output = ""
-			current++
-			possition++
 		} else {
+			possition++
 			current++
 		}
 	}
-	asciiMap[string(characters[possition])] = output
 	if err := scanner.Err(); err != nil {
 		return nil, err
 	}
