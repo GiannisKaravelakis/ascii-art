@@ -1,4 +1,4 @@
-# Prompt after successful program complition
+# Prompts after successful program complition
 
 **Prompt:** The program works as I want it to. Read all the files and please give me any suggestions to make it faster. For example if I want it to run recursively.
 
