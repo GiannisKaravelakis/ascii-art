@@ -41,11 +41,7 @@ func Dictionary(file *http.Response) (map[string]string, error) {
 
 	for scanner.Scan() {
 		if current%9 != 0 {
-			// if current%8 != 0 {
 			output += scanner.Text() + string('\n')
-			/*} else {
-				output += scanner.Text()
-			}*/
 			current++
 		} else if current != 0 {
 			asciiMap[string(characters[possition])] = output
