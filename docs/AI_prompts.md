@@ -132,3 +132,9 @@ If you want, I can implement these changes in the repo now (I will: update the t
 - Add disk caching and `--refresh` behavior (medium effort).
 - Implement recursive/batch processing with a worker pool (larger change).
 - Do all of the above.
+
+**Prompt:** Implement unit testing for the attached files
+
+### Result
+
+It implemented `dictionary_test.go` file and `transform_test.go` file.
