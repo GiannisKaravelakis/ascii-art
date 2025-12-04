@@ -38,6 +38,10 @@ func Dictionary(file *os.File) (map[rune][]string, error) {
 	possition := 0
 	asciiMap := map[rune][]string{}
 
+	// Skip the first empty line of the file
+	scanner.Scan()
+
+	// Start building the ascii map of each character in the order of the characters variable
 	for scanner.Scan() {
 		if current%9 != 0 {
 			asciiMap[rune(characters[possition])] = append(asciiMap[rune(characters[possition])], scanner.Text())
