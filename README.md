@@ -37,4 +37,7 @@ go test ./...
 - Currently the program reads font files from `data/` on each run. For faster cold-starts in environments that fetch fonts remotely, implement a lazy disk cache (download once and save under the user cache directory) or embed fonts at build time using `//go:embed`.
 - Use `strings.Builder` and a pre-parsed `map[rune][]string` (already used in the codebase) for efficient transforms.
 
-Licensed under the MIT License (SPDX: MIT). See the `LICENSE` file for details.
+
+**License**
+
+Licensed under the MIT License. See the [`LICENSE`](LICENSE) file for details.
