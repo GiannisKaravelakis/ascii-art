@@ -10,6 +10,8 @@ func TestDictionary_ParseTwoChars(t *testing.T) {
 	// Build a small font file for the first two characters in the characters string
 	// Each character block is 8 lines of art followed by a separator (empty) line.
 	var sb strings.Builder
+	// The Dictionary function expects an initial empty line at the start of the file
+	sb.WriteString("\n")
 	// first character (pos 0 -> ' ')
 	for i := 0; i < 8; i++ {
 		sb.WriteByte('a')
