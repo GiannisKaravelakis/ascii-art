@@ -7,7 +7,7 @@ import (
 func TransformChar(argument string, asciiMap map[rune][]string) string {
 	var outputText strings.Builder
 	argumentSlpit := strings.Split(argument, "\\n")
-	for index, argument := range argumentSlpit {
+	for _, argument := range argumentSlpit {
 		if len(argument) != 0 {
 			for i := range 8 {
 				for _, ch := range argument {
@@ -22,9 +22,8 @@ func TransformChar(argument string, asciiMap map[rune][]string) string {
 				}
 			}
 		}
-		if index != len(argumentSlpit)-1 {
-			outputText.WriteByte('\n')
-		}
+		outputText.WriteByte('\n')
+
 	}
 	return outputText.String()
 }
